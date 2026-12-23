@@ -1,0 +1,12 @@
+{
+  "version": "0.1.4",
+  "runtime": "45.8.2",
+  "notes": "이제 앱이 스스로 업데이트합니다.",
+  "app": {
+    "files": [
+      "app-0.1.4.zip"
+    ],
+    "sha256": "85307e0f21cf3b791f80e81fb1c3eb139d797cfb483bd229a4ba6820cf2b54dc",
+    "size": 3089309
+  }
+}
