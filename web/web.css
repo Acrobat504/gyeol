@@ -1,0 +1,8 @@
+/* 웹앱에만 있는 것: 위쪽 메뉴 줄과 묻는 창 */
+body{grid-template-rows:28px 46px var(--arr,132px) 4px 1fr 24px;min-width:1040px}
+#menus{display:flex;align-items:center;padding:0 6px;background:var(--ink);position:relative;z-index:30}
+#menus>div{position:relative}#menus [data-m]{height:24px;padding:0 9px;color:var(--mute)}#menus [data-m]:hover,#menus [aria-expanded=true]{color:var(--paper);background:var(--raise)}
+#menus [role=menu]{position:absolute;left:0;top:26px;min-width:250px;padding:5px 0;background:var(--slate);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 10px 30px #0009}
+#menus [data-id]{display:flex;justify-content:space-between;gap:26px;align-items:center;width:100%;border-radius:0;white-space:nowrap;padding:0 14px}#menus [data-id]:hover,#menus [data-id]:focus-visible{background:var(--deep);color:#fff;outline:none}
+#menus kbd{font:inherit;color:var(--mute)}#menus [data-id]:hover kbd{color:#dbe6ff}#menus hr{border:0;border-top:1px solid var(--line);margin:5px 0}
+dialog.ask{width:420px}dialog.ask p:empty{display:none}
