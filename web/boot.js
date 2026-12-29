@@ -10,5 +10,5 @@
     }
   } catch { /* 서비스 워커가 없어도 느리게는 동작한다 */ }
   try { if (self.crossOriginIsolated) sessionStorage.removeItem('apart'); } catch { /* 위와 같음 */ }
-  await add('native.js'); await add('app.js');
-})().catch(() => { document.body.insertAdjacentHTML('beforeend', '<p style="position:fixed;inset:40% 0 auto;text-align:center">결을 불러오지 못했습니다. 인터넷 연결을 확인하고 새로 고쳐 주세요.</p>'); });
+  await add('native.js'); await add('app.js'); await add('lab.js');
+})().catch(() => { document.body.insertAdjacentHTML('beforeend', '<p style="position:fixed;inset:40% 0 auto;text-align:center">GOACALOID를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로 고쳐 주세요.</p>'); });
