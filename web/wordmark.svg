@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="296 56 1008 112" width="1008" height="112" role="img" aria-label="GOACALOID">
+  <title>GOACALOID</title>
+  <g fill="#F5F8FC" fill-rule="evenodd" transform="translate(0 56)">
+    <path transform="translate(296 0)" d="M112 0V26H45Q36 26 31 31Q26 36 26 45V67Q26 86 45 86H82L86 82V68H56V45H112V92L92 112H38Q0 112 0 74V38Q0 22 10 12L15 7Q22 0 38 0Z"/>
+    <path transform="translate(424 0)" d="M41 0H73Q114 0 114 41V71Q114 112 73 112H41Q0 112 0 71V41Q0 0 41 0ZM46 26Q26 26 26 46V66Q26 86 46 86H68Q88 86 88 66V46Q88 26 68 26Z"/>
+    <path transform="translate(542 0)" d="M50 0H82L132 112H103L94 91H38L29 112H0ZM66 29L49 67H83Z"/>
+    <path transform="translate(674 0)" d="M100 0V26H45Q26 26 26 45V67Q26 86 45 86H100V112H41Q0 112 0 71V41Q0 25 11 14L14 11Q25 0 41 0Z"/>
+    <path transform="translate(782 0)" d="M50 0H82L132 112H103L94 91H38L29 112H0ZM66 29L49 67H83Z"/>
+    <path transform="translate(922 0)" d="M0 0H27V86H86V112H0Z"/>
+    <path transform="translate(1018 0)" d="M41 0H73Q114 0 114 41V71Q114 112 73 112H41Q0 112 0 71V41Q0 0 41 0ZM46 26Q26 26 26 46V66Q26 86 46 86H68Q88 86 88 66V46Q88 26 68 26Z"/>
+    <path transform="translate(1148 0)" d="M0 0H27V112H0Z"/>
+    <path transform="translate(1192 0)" d="M0 0H70Q112 0 112 42V70Q112 86 101 97L94 104Q86 112 70 112H0ZM27 26V86H65Q74 86 80 80Q86 74 86 65V47Q86 26 65 26Z"/>
+  </g>
+</svg>
