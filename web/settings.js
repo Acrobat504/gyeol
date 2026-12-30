@@ -1,0 +1,1 @@
+export const config={"origin":"https://acrobat504.github.io","clientId":"595873055922-fci62cjggb8d4dpo7lgfcg2g3beq2glg.apps.googleusercontent.com","pin":"98b25109b01a400d4bdff635db739af99a7c05c705807a9f2de0b8cc09b3e819","mock":false}

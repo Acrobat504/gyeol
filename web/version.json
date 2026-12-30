@@ -1,1 +1,32 @@
-{"version":"0.4.3","notes":"GOACALOID · 녹음 분석, 편집 화면 개선, 흑백 얼굴 아이콘","files":{"analysis-worker.js":"0e42a0fd7dcd5a6c4777dcfd86da5bc293bfbb98a8f6a65c2a0540fcb598ca21","app.js":"f7ee6be747ce50ad9605b260788e50feacb189973754f1b9bb5b0a1c2e6cd981","app.webmanifest":"15e383d92e496399472883b90a0db5ebb5e51afd210ae8eed2675ecaa1a135b6","boot.js":"5769f98d78b27d2ea6e3a0710ecda7346bd1221adf3dbdb15aebe48259ff3925","font.woff2":"9599f12fd42fc0bce1cd50b47a0c022e108d7aa64dd0d1bb0ed44f3282d900b4","icon.png":"64fcc5742d4bd916824fd9aa138ca9a78e4c153fe5e3f7d25ad61dcc709e7172","./":"36656186c4572b0346f3ad0ee53f52850eccf79bc695385d317835dc36fbfc75","lab.css":"d30e5e9c1e6be271631d050360de813708694de4c328dfb2531db265b197e902","lab.js":"e2b3e031c72d884343120add60891b054a8e88e384bd3ef1baf8840b60e79054","native.js":"5deb5947cd145d6e8f95f18a5d0f52d64d5a6c1a27176e862d1c8ecd14fb4d56","small.png":"f98afd2244bc8193dc9a0c6538c2d142dd6054e4311fa4c3770b0dee06df1dd9","style.css":"cf0f5df6b9c305d88bbca97448b27e88db94c72e71bb733c3caa800341eefcf8","sw.js":"4d977adee0a30c94fb8ebac332b4931941289d05e32437a620bbc45a1b22ad98","voice.js":"36af246f016aa7c6afef131b01ab08ddeae4927162a7b26f9dc227ef404adc2e","web.css":"331fc25a083935e13306b410dd861e5a57afcaaca3146715119897def8e089cf","wordmark.svg":"c92ce05006fc69319ec51652341329a0b7992211a6e86108153d0558ea7c2f18","worker.js":"7c70a72ec6a712a191970ec166a782358292f86ed6c8cd4c16dee1d37d7bca7f"}}
+{
+  "version": "0.4.4",
+  "notes": "GOACALOID 웹 · Google 재방문 확인, 사이트 비밀번호로 GOAROSA 열기, 개인정보 처리방침",
+  "files": {
+    "analysis-worker.js": "0e42a0fd7dcd5a6c4777dcfd86da5bc293bfbb98a8f6a65c2a0540fcb598ca21",
+    "app.js": "f7ee6be747ce50ad9605b260788e50feacb189973754f1b9bb5b0a1c2e6cd981",
+    "app.webmanifest": "15e383d92e496399472883b90a0db5ebb5e51afd210ae8eed2675ecaa1a135b6",
+    "font.woff2": "9599f12fd42fc0bce1cd50b47a0c022e108d7aa64dd0d1bb0ed44f3282d900b4",
+    "icon.png": "64fcc5742d4bd916824fd9aa138ca9a78e4c153fe5e3f7d25ad61dcc709e7172",
+    "./": "d09a60aa4cfec8624672b237a64053ea4bf27f53155abe719cd22b3edf90df0b",
+    "lab.css": "d30e5e9c1e6be271631d050360de813708694de4c328dfb2531db265b197e902",
+    "lab.js": "e2b3e031c72d884343120add60891b054a8e88e384bd3ef1baf8840b60e79054",
+    "native.js": "fe1ab465f29eebdc759687b2584e727a42d0669594667824268fb057651e179b",
+    "small.png": "f98afd2244bc8193dc9a0c6538c2d142dd6054e4311fa4c3770b0dee06df1dd9",
+    "style.css": "cf0f5df6b9c305d88bbca97448b27e88db94c72e71bb733c3caa800341eefcf8",
+    "sw.js": "37edc429c1e930278aa71a2a716a385e8044fca7b19bb640d0f778dc69cf57c1",
+    "voice.js": "36af246f016aa7c6afef131b01ab08ddeae4927162a7b26f9dc227ef404adc2e",
+    "web.css": "331fc25a083935e13306b410dd861e5a57afcaaca3146715119897def8e089cf",
+    "wordmark.svg": "c92ce05006fc69319ec51652341329a0b7992211a6e86108153d0558ea7c2f18",
+    "worker.js": "7c70a72ec6a712a191970ec166a782358292f86ed6c8cd4c16dee1d37d7bca7f",
+    "login.js": "c3d8472a381cf91fae162eb4499275a1792ea38148fb2c9dd31e3a1720a1f3a9",
+    "studio.html": "193271edf5939e752161dba9db5bd921c65c58554c0a511c4bc85ea6403a2980",
+    "studio.js": "820b23d98ffc9c2cb05d9cf73efaeba0d8b06b2466aeb38be346987cdc29e1f1",
+    "unlock.js": "7d51a5b2a071a1f2a30236b91ce856a8ef2a994a16dd587189a85f1346662dd2",
+    "privacy.html": "7ff0cfafb4ed9eb999c58fab6eda9d7cbb125ed37b4a8a6e9e961fd0d0ca0f09",
+    "settings.js": "5cd6cc221faa05e34e0ed0f3c3a408b2d9491ba032628740fd4647050a92885f",
+    "site-access.json": "c47eb9c1b323c3ee251fc068b2936e42fb9043e830ef3e79f025bc916b338aa5",
+    "access.css": "193d8deed1d98b5219089b477ca5ec1393d4805235d3991ff8e46b10c1aad572",
+    "JOSE-LICENSE.txt": "8078b0829d6c3e9ecde2f003e1966e4cad3efc6e7a640efbab0313cc166b1af1",
+    "KDF-LICENSE.txt": "c14dea172f72f2714284a0ac2ab1b00b5352a01409d58255a46227ffc541debd"
+  }
+}

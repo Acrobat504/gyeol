@@ -1,11 +1,60 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>GOACALOID</title>
-<meta name="description" content="가사와 음표를 넣으면 노래와 랩을 불러 주는 편집기"><meta name="robots" content="noindex"><meta name="viewport" content="width=1100">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' blob: data:">
-<link rel="icon" href="small.png"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#222327">
-<link rel="stylesheet" href="style.css?v=0.4.3"><link rel="stylesheet" href="web.css?v=0.4.3"><link rel="stylesheet" href="lab.css"></head><body>
-<nav id="menus" role="menubar" aria-label="메뉴"></nav>
-<header id="bar"></header>
-<section id="arr"><div id="heads"></div><canvas id="map"></canvas></section><div class="split" id="sp1"></div>
-<main id="work"><div id="edit"><canvas id="roll" tabindex="0" aria-label="피아노 롤"></canvas><div id="tabs" role="tablist" aria-label="표현 파라미터"></div><div class="split" id="sp2"></div><canvas id="lane"></canvas><i id="ph1"></i><div id="lost" hidden><span></span><button type="button"></button></div><input id="ly" spellcheck="false" aria-label="가사"></div><aside id="side"></aside></main>
-<footer id="foot"></footer><div id="over"><b>여기에 놓으세요</b><span>음원은 zip이나 폴더, 프로젝트는 gyeol, USTX, UST, MIDI, 반주는 WAV, MP3, FLAC</span></div><div id="toast" role="status"></div><section id="upd" aria-label="업데이트" aria-live="polite" hidden></section><dialog id="dlg"></dialog>
-<script src="boot.js?v=0.4.3"></script></body></html>
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/ https://www.googleapis.com/oauth2/v3/certs; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>GOACALOID · 보컬 편집기</title>
+    <link rel="icon" href="small.png" />
+    <link rel="stylesheet" href="access.css" />
+  </head>
+  <body class="sign">
+    <main class="sheet">
+      <header>
+        <img src="small.png" width="36" height="36" alt="" /><strong
+          >GOACALOID</strong
+        >
+      </header>
+      <div class="meter"></div>
+      <div id="badge">01 / 02　계정 확인</div>
+      <h1>작업실 로그인</h1>
+      <p class="mini" id="capacity">
+        WEB 0.4.4 <b>·</b> GOAROSA<br />음원을 열면 약 262 MB와 합성 엔진을
+        내려받습니다. Wi-Fi 연결을 권장합니다.
+      </p>
+      <p id="privacy">
+        Google 계정으로 이 브라우저에서 방문한 적이 있는지만 확인합니다.
+        이름·이메일·사진·토큰은 앱에 저장하지 않습니다.
+      </p>
+      <p class="more">
+        <a href="privacy.html" target="_blank" rel="noopener noreferrer"
+          >개인정보 처리방침 ↗</a
+        >
+      </p>
+      <button id="start" disabled class="primary">Google 로그인 준비</button>
+      <div id="widget"></div>
+      <p class="msg" role="status" id="status">
+        Google 로그인 후 사이트 비밀번호를 입력하세요.
+      </p>
+      <button id="retry" hidden>다시 시도</button>
+      <footer>
+        방문 기록은 이 브라우저에서만 유지됩니다. 계정 식별자를 변환한 값만 최대
+        16개 저장합니다.
+        <button class="link" id="forget">방문 기록 삭제</button>
+      </footer>
+      <details id="support">
+        <summary>로그인 창이 열리지 않나요?</summary>
+        <p>
+          최신 Chrome 또는 Edge에서 이 사이트의 팝업을 허용하세요. 앱 내 웹뷰와
+          iOS는 이 버전에서 지원하지 않습니다. 로그인 실패 시 인터넷 연결, 기기
+          시각과 계정 접근 권한을 확인하세요.
+        </p>
+      </details>
+    </main>
+    <script type="module" src="login.js"></script>
+  </body>
+</html>
