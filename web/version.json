@@ -1,16 +1,16 @@
 {
-  "version": "0.4.7",
-  "notes": "같은 Google 계정으로 다시 로그인할 때 사이트 비밀번호 입력 생략 · 이 기기에서 로그인 기억 해제",
+  "version": "0.4.8",
+  "notes": "피아노 롤에서 음표를 선택하고 화음 메뉴로 위·아래 화음을 새 보컬 트랙에 만들 수 있습니다.",
   "files": {
     "analysis-worker.js": "0e42a0fd7dcd5a6c4777dcfd86da5bc293bfbb98a8f6a65c2a0540fcb598ca21",
     "app.js": "116b03839a8cac87f478eabd37d10635e810cc05ea79c729f1304263bb877b97",
     "app.webmanifest": "15e383d92e496399472883b90a0db5ebb5e51afd210ae8eed2675ecaa1a135b6",
     "font.woff2": "9599f12fd42fc0bce1cd50b47a0c022e108d7aa64dd0d1bb0ed44f3282d900b4",
     "icon.png": "64fcc5742d4bd916824fd9aa138ca9a78e4c153fe5e3f7d25ad61dcc709e7172",
-    "./": "f5068432ee393bbaa5ff62f7844e942834c014bb286451396f9d78116899b6f3",
+    "./": "65ecbd8a36a2a3bf023368de3799e48a49192361021bea216034a4a64ad9c0e5",
     "lab.css": "c8db66329b982b0a63c1f6995eb7f6ef0ade7130d3592fdbb4499cb555b9974d",
     "lab.js": "e2b3e031c72d884343120add60891b054a8e88e384bd3ef1baf8840b60e79054",
-    "native.js": "4c1a7ba6d4d65d35cbb9199917636573e1ed861be981993d03d9563811adb5d6",
+    "native.js": "05b41e479b7a652a96c22e2639ecb36743627b3b87715d6230b62c8e1ce9cf48",
     "small.png": "f98afd2244bc8193dc9a0c6538c2d142dd6054e4311fa4c3770b0dee06df1dd9",
     "style.css": "cf0f5df6b9c305d88bbca97448b27e88db94c72e71bb733c3caa800341eefcf8",
     "sw.js": "6e636b454b8ba8e2e379307548eaaa1643987a67882e71aa9daf5b47488ba5b7",
@@ -19,8 +19,8 @@
     "wordmark.svg": "c92ce05006fc69319ec51652341329a0b7992211a6e86108153d0558ea7c2f18",
     "worker.js": "7c70a72ec6a712a191970ec166a782358292f86ed6c8cd4c16dee1d37d7bca7f",
     "login.js": "8732f6b042be8642e9661e4f0210b413b1aee78d09dab96a0d35a09c885944b7",
-    "studio.html": "a7a379b41dfbb12a98bc8b6a9f3e684e4ee64f16245a2d3ff96ff6f6ef0cf6d9",
-    "studio.js": "1400334d38525ab34a84f41f136db2e5884630d2971e4a7e3d9554ee79c94473",
+    "studio.html": "4df0069c575d77e3c1ad4179fc88402edbc30ae80c55acc17c07d9d0f5f1363b",
+    "studio.js": "d91f4b0599a74d21b573ad00d3d52f4f4a061f86b67ebf96cb00229d909ef5ec",
     "unlock.js": "bfcbe3b01aa3e8778b14f8f331404f938f73fc4931adf0edc17b3a5ab1c9225b",
     "privacy.html": "824965a9d224e0f97a30764f0d27c2409c04cdd72d94ce60f24a56c89d4e461c",
     "settings.js": "5cd6cc221faa05e34e0ed0f3c3a408b2d9491ba032628740fd4647050a92885f",
@@ -30,6 +30,8 @@
     "KDF-LICENSE.txt": "c14dea172f72f2714284a0ac2ab1b00b5352a01409d58255a46227ffc541debd",
     "kanji.js": "381fc3b38df769e91d81f48838c218de0f0520990634cb65ce043ddb23a530c4",
     "verify.js": "075e7f4e0c117661da9e972d00aec929738c30ba9e7f57cf3df91708d8c6bd6f",
-    "device.js": "dc9d3769e67433c56667cd3ccca7807385539d871e14610de87654bf1e350ba3"
+    "device.js": "dc9d3769e67433c56667cd3ccca7807385539d871e14610de87654bf1e350ba3",
+    "harmony.js": "f34cfbdda6bddc1d002e9b263c25649762e31af846a1210e8db94ce6c5f57083",
+    "harmony.css": "5c95a26d6e5ebbb5cb9faf8c88e5537c7bdce37fa27435a5d88ada1e1780fa3d"
   }
 }

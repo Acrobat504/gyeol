@@ -1,0 +1,15 @@
+#menus #harmonize{font:inherit;border:0;border-left:1px solid #4a5362;border-radius:0;background:transparent;color:#a9d7f5;margin-left:6px;padding:0 13px;height:26px;white-space:nowrap;cursor:pointer}
+#menus #harmonize:hover,#menus #harmonize:focus-visible{background:#30394b;color:white}
+#harmony-panel{width:min(400px,85vw);padding:24px 26px;background:#191e27;color:#e6edf7;border:1px solid #465467;border-radius:0;box-shadow:0 15px 60px #0009;font:14px/1.55 studio,sans-serif;word-break:keep-all}
+#harmony-panel::backdrop{background:#070a1099}
+#harmony-panel h2{font:600 20px/1.3 studio,sans-serif;margin:0 0 8px;color:#fff}
+#harmony-panel p{margin:0 0 14px}
+#harmony-source,#harmony-panel .harmony-help{font-size:13px;color:#bac6d7}
+#harmony-panel .harmony-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
+#harmony-panel select,#harmony-panel button{display:block;font:inherit;padding:6px 12px;height:36px;border:1px solid #475364;background:#232b37;color:#e8edf4;border-radius:0}
+#harmony-panel select{margin-top:6px;width:100%}
+#harmony-panel #harmony-result{padding:10px 12px;margin-top:16px;border-left:2px solid #95c9ee;background:#10151c;color:#cae5fa}
+#harmony-panel footer{display:flex;gap:10px;justify-content:flex-end;background:none;height:auto;margin-top:22px}
+#harmony-panel #harmony-apply{background:#305eaa;border-color:#477ac7;color:white;font-weight:600}
+#harmony-panel #harmony-apply:disabled{opacity:.4;cursor:default}
+#harmony-panel :focus-visible{outline:2px solid #a3cbff;outline-offset:2px}
