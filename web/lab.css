@@ -735,3 +735,12 @@ input[type="range"]::-webkit-slider-thumb {
 #pronounce button{background:#2b343d;color:#f0f4fa;padding:4px 7px;font-size:12px;cursor:pointer;border-radius:0;line-height:1.5}
 #pronounce button:hover,#pronounce button:focus-visible{background:#385451}#pronounce #phone-apply{background:#a6e3d5;color:#11181d}
 #pronounce summary{margin-top:8px;cursor:pointer;color:#abc9ce}#pronounce button:disabled{opacity:.45;cursor:default}
+
+#edit-popup{position:fixed;z-index:99990;box-sizing:border-box;width:min(214px,calc(100vw - 10px));max-height:calc(100vh - 10px);overflow:auto;background:#202631;border:1px solid #465262;box-shadow:0 8px 24px #0008;padding:4px}
+#edit-popup[hidden]{display:none}
+#edit-popup button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:0 13px;height:30px;background:transparent;color:#edf1f6;font:13px studio,sans-serif}
+#edit-popup button:disabled{color:#8894a3}
+#edit-popup button:enabled:is(:hover,:focus){background:#394c62;outline:0}
+#edit-popup button[data-cmd^=del]{border-top:1px solid #3d4652;color:#ffb8b8}
+
+#go-reading button[role=option]{grid-template-columns:1.1fr 1fr .8fr 1fr}#go-reading{width:382px}#go-reading button span:nth-child(2){color:#addbdb}#harmony-panel .force49{display:flex;align-items:center;gap:8px;font-size:13px;margin:14px 0}#harmony-force{accent-color:#588ec5}

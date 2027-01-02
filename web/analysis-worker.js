@@ -59,16 +59,54 @@
         phase = Math.atan2(b, a);
       }
     }
-    if (depth < 0.075 || depth > 0.95 || depth * depth < energy * 0.85)
+    if (depth < 0.075 || depth > 0.95 || depth * depth < energy * 1.15 || samples.some((f,i)=>i&&f.sec-samples[i-1].sec>.031))
       return none;
     const delay = (1 - phase / (2 * Math.PI)) % 1 / rate;
     return end - start - delay > 0.4 ? { rate, depth, delay } : none;
   }
-  function segment(group, notes, duration, minDuration) {
+  // 음표 경계 탐색용 추세와 실제 노래의 빠른 흔들림을 분리한다.
+  function cleanF0(group, mode) {
+    const raw = group.map(f=>f.midi), repaired=raw.slice();
+    // 양쪽 모두 원래 음정으로 이어지는 짧은 섬만 보간한다.
+    for(let i=1;i<raw.length-1;i++){
+      const left=raw[i-1],jump=Math.abs(raw[i]-left);
+      if(jump<1.45)continue;
+      const oct=Math.abs(jump-12)<1||Math.abs(jump-24)<1;
+      for(let j=i+1;j<raw.length && group[j].sec-group[i].sec<(oct?.051:.031);j++){
+        if(Math.abs(raw[j]-left)>.72)continue;
+        for(let k=i;k<j;k++){
+          const expect=left+(raw[j]-left)*(group[k].sec-group[i-1].sec)/(group[j].sec-group[i-1].sec);
+          const fold=raw[k]-12*Math.round((raw[k]-expect)/12);
+          repaired[k]=oct&&Math.abs(fold-expect)<.45?fold:expect;
+        }
+        i=j;break;
+      }
+    }
+    const mid=repaired.map((v,i)=>{
+      const a=repaired.slice(Math.max(0,i-2),i+3),m=quantile(a);
+      if(Math.abs(v-m)>1.7 && (i<2||i>=raw.length-2||group[i].confidence<.9))return m;
+      return v;
+    });
+    const radius=mode==="smooth"?4:2;
+    return group.map((f,i)=>{
+      let sum=0,weight=0;
+      for(let j=Math.max(0,i-radius);j<=Math.min(raw.length-1,i+radius);j++){
+        const diff=Math.abs(mid[j]-mid[i]);
+        if(diff>.72||Math.abs(group[j].sec-f.sec)>(radius+.1)*HOP)continue;
+        const w=(1-Math.abs(j-i)/(radius+1))*Math.max(.08,group[j].confidence-.74);
+        sum+=mid[j]*w;weight+=w;
+      }
+      return {...f,midi:sum/weight};
+    });
+  }
+
+  function segment(group, notes, duration, minDuration, mode) {
     if (group.length < 6) return;
-    const smooth = group.map(
+    group=cleanF0(group,mode);
+    const local = group.map(
       (f, i) => quantile(group.slice(Math.max(0, i - 2), i + 3).map((x) => x.midi))
     );
+    const smooth=local.map((x,i)=>{const area=local.slice(Math.max(0,i-6),i+7);return Math.max(...area)-Math.min(...area)>1.65?x:mean(area)});
     let a = 0;
     const flush = (b) => {
       const frames = group.slice(a, b);
@@ -108,6 +146,7 @@
   }
   function analyze(source, minDuration = 0.09, progress = (v) => {
   }) {
+    const mode=arguments[3];
     if (source.length < RATE * 0.12 || source.length > RATE * 600 || !Number.isFinite(minDuration) || minDuration < 0.06 || minDuration > 0.4)
       throw Error("0.12초 이상 10분 이하인 녹음을 선택하세요.");
     const x = new Float32Array(source.length + 600);
@@ -132,15 +171,15 @@
       const db2 = levels[i];
       if (db2 < gate) continue;
       const f = estimate(x, i * step, d);
-      if (f.confidence < 0.75 || f.midi < 24 || f.midi > 108) continue;
+      if (f.confidence < 0.83 || (db2 < gate + 4 && f.confidence < .94) || f.midi < 24 || f.midi > 108) continue;
       const sec = i * HOP;
       if (group.length && sec - group.at(-1).sec > 0.045) {
-        segment(group, notes, duration, minDuration);
+        segment(group, notes, duration, minDuration, mode);
         group = [];
       }
       group.push({ ...f, sec, db: db2, noise: 1 - f.confidence });
     }
-    segment(group, notes, duration, minDuration);
+    segment(group, notes, duration, minDuration, mode);
     if (!notes.length)
       throw Error(
         "일정한 음높이의 구간이 없습니다. 독창 녹음 또는 더 짧은 최소 음표를 시도하세요."
@@ -234,7 +273,7 @@
       const analysis = analyze(
         stem ?? left,
         minDuration,
-        (progress) => self.postMessage({ progress })
+        (progress) => self.postMessage({ progress }), data.contour
       );
       self.postMessage(
         { analysis, stem },

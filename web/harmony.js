@@ -50,7 +50,7 @@ function localChord(scale,notes,i,active) {
   }
   return best;
 }
-export function harmony(project,source,selection,side,range,key=-1){
+export function harmony(project,source,selection,side,range,key=-1,force=false){
   if(source?.type!=="vocal"||!selection?.size)error("피아노 롤에서 노래 음표를 선택하세요.");
   const picked=source.notes.filter(n=>selection.has(n.id)).sort((a,b)=>a.tick-b.tick);
   if(picked.some(n=>n.rap))error("랩은 음높이가 고정되지 않습니다. 노래 구간만 선택하세요.");
@@ -70,7 +70,7 @@ export function harmony(project,source,selection,side,range,key=-1){
     .flatMap(t=>t.notes.filter(n=>sounding(n)&&end(n)>a&&n.tick<b)).sort((m,n)=>m.tick-n.tick);
   if(key===-1)key=chooseKey(notes,others);
   if(!Number.isInteger(key)||key<0||key>=24)error("조성을 확인하세요.");
-  const scale=scaleOf(key),rows=[];
+  const scale=scaleOf(key),rows=[];let fallback=0,conflicts=0,outside=0;
   let active=[],cursor=0;
   for(let i=0;i<notes.length;i++){
     const n=notes[i],prev=notes[i-1];
@@ -102,6 +102,22 @@ export function harmony(project,source,selection,side,range,key=-1){
       }
       row.push(cell);
     }
+    if(!row.length&&force&&side===1){
+      let best;
+      for(let tone=Math.max(24,n.tone+1);tone<=Math.min(108,n.tone+24);tone++){
+        const d=tone-n.tone,pc=mod(tone);
+        const clash=active.some(m=>[1,2,6,10,11].includes(mod(tone-m.tone))||tone===m.tone);
+        const dissonant=![3,4,7,8,9,0].includes(mod(d));
+        const extra=clash||dissonant;
+        const penalty=(extra?30:0)+(scale.includes(pc)?0:3)+(chord.includes(pc)?0:1.5)+Math.abs(d-3)*.8+Math.max(0,tone-hi,lo-tone)*.4;
+        const previous=i?rows[i-1]:[null];
+        for(const from of previous){
+          const cost=penalty+(from?from.cost+.28*Math.abs(tone-from.tone):0);
+          if(!best||cost<best.cost)best={cost,tone,from,extra};
+        }
+      }
+      if(best){row.push(best);fallback++;conflicts+=Number(best.extra);outside+=Number(best.tone>hi||best.tone<lo)}
+    }
     if(!row.length)error(pitchName(n.tone)+"에서 음역과 다른 성부를 함께 만족하는 "+(side===1?"위":"아래")+" 화음을 찾지 못했습니다. 반대 방향이나 짧은 구간을 선택하세요.");
     rows.push(row);
   }
@@ -113,7 +129,7 @@ export function harmony(project,source,selection,side,range,key=-1){
     previous=tones.get(n.id)??previous;
     return {...structuredClone(n),tone:previous};
   });
-  return {key,notes:result,count:notes.length};
+  return {key,notes:result,count:notes.length,fallback,conflicts,outside};
 }
 
 function limits(s,source){
@@ -128,17 +144,19 @@ export function install(api) {
   btn.id="harmonize";btn.type="button";btn.setAttribute("role","menuitem");btn.textContent="화음";
   btn.title="선택한 음표에서 화음 트랙 만들기";menu.append(btn);
   const dialog=document.createElement("dialog");dialog.id="harmony-panel";dialog.setAttribute("aria-labelledby","harmony-title");
-  dialog.innerHTML='<h2 id="harmony-title">화음 트랙 만들기</h2><p id="harmony-source"></p><div class="harmony-grid"><label>방향<select id="harmony-side"><option value="1">위 화음</option><option value="-1">아래 화음</option></select></label><label>조성<select id="harmony-key"><option value="-1">자동 감지</option></select></label></div><p id="harmony-result" role="status"></p><p class="harmony-help">선택한 선율과 다른 보컬 트랙의 동시음을 분석해 부드럽게 이어지는 화음을 제안합니다. 원본과 별개로 편집할 수 있습니다.</p><footer><button id="harmony-cancel">취소</button><button id="harmony-apply">새 트랙 만들기</button></footer>';
+  dialog.innerHTML='<h2 id="harmony-title">화음 트랙 만들기</h2><p id="harmony-source"></p><div class="harmony-grid"><label>방향<select id="harmony-side"><option value="1">위 화음</option><option value="-1">아래 화음</option></select></label><label>조성<select id="harmony-key"><option value="-1">자동 감지</option></select></label></div><label class="force49"><input type="checkbox" id="harmony-force"> 위 화음 강제 생성 · 권장 음역 초과 허용</label><p id="harmony-result" role="status"></p><p class="harmony-help">선택한 선율과 다른 보컬 트랙의 동시음을 분석해 부드럽게 이어지는 화음을 제안합니다. 원본과 별개로 편집할 수 있습니다.</p><footer><button id="harmony-cancel">취소</button><button id="harmony-apply">새 트랙 만들기</button></footer>';
   document.body.append(dialog);
   const $=id=>dialog.querySelector("#harmony-"+id);
   for(let i=0;i<24;i++)$("key").add(new Option(keyName(i),String(i)));
   function plan(){
     const s=api.S,t=s.pr.tracks.find(t=>t.id===s.cur),rng=limits(s,t);
     $("source").textContent=(t?.name||"트랙")+"  ·  "+s.sel.size+"개 선택  ·  "+pitchName(rng[0])+" – "+pitchName(rng[1]);
+    $("force").disabled=$("side").value!=="1";
     try {
-      const result=harmony(s.pr,t,s.sel,Number($("side").value),rng,Number($("key").value));
+      const result=harmony(s.pr,t,s.sel,Number($("side").value),rng,Number($("key").value),$("force").checked);
       const tones=result.notes.map(n=>n.tone);
       $("result").textContent=keyName(result.key)+"  ·  "+result.count+"개 가창 음표  ·  "+pitchName(Math.min(...tones))+" – "+pitchName(Math.max(...tones));
+      if(result.fallback)$("result").textContent+=" · 주의: 대체 "+result.fallback+"음 / 음역 밖 "+result.outside+"음 / 충돌 가능 "+result.conflicts+"음";
       $("apply").disabled=false;
       return {t,s,result};
     } catch(e) {
@@ -147,11 +165,11 @@ export function install(api) {
     }
   }
   btn.onclick=()=>{
-    $("key").value="-1";$("side").value="1";
+    $("force").checked=false;$("key").value="-1";$("side").value="1";
     if(!plan()){$("side").value="-1";plan()}
     dialog.showModal();
   };
-  $("side").onchange=$("key").onchange=plan;
+  $("force").onchange=$("side").onchange=$("key").onchange=plan;
   $("cancel").onclick=()=>dialog.close();
   dialog.addEventListener("keydown",event=>event.stopPropagation());
   $("apply").onclick=()=>{

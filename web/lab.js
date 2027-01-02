@@ -267,8 +267,8 @@
           x,
           clamp(
             (f.midi - n.midi - vibratoAt(n, f.sec)) * 100 * amount,
-            -1200,
-            1200
+            -300,
+            300
           )
         );
         addPoint(
@@ -483,6 +483,7 @@
    <label class="choose">파일 선택<input id="recording" type="file" accept=".wav,.mp3,.flac,audio/wav,audio/mpeg,audio/flac"></label>
    <span id="filename">WAV · MP3 · FLAC　최대 10분</span>
    <label>분석 대상 <select id="method"><option value="mono">보컬 원음</option><option value="center">스테레오 중앙 분리</option></select></label>
+   <label>피치 <select id="contour"><option value="natural">자연스럽게</option><option value="smooth">부드럽게</option></select></label>
    <label>최소 음표 <select id="length"><option value="0.06">60 ms</option><option value="0.09" selected>90 ms</option><option value="0.16">160 ms</option></select></label>
  </section>
  <div class="result"><canvas id="plot" width="1560" height="252" aria-label="추정 음표와 피치, 강약"></canvas>
@@ -613,7 +614,7 @@
         }
         audio = context.createBuffer(1, left.length, RATE);
         audio.copyToChannel(left, 0);
-        worker = new Worker("analysis-worker.js");
+        worker = new Worker("analysis-worker.js?v=0.4.9");
         worker.onerror = () => {
           if (job === revision)
             fail("분석기를 실행하지 못했습니다. 앱을 다시 열어 주세요.");
@@ -649,7 +650,7 @@
         };
         set("stats", right ? "중앙 성분 분리 중…" : "음표 분석 중…");
         worker.postMessage(
-          { left, right, minDuration: Number(min.value) },
+          { left, right, contour:get("contour").value, minDuration: Number(min.value) },
           right ? [left.buffer, right.buffer] : [left.buffer]
         );
       } catch (e) {
@@ -657,7 +658,7 @@
           fail("녹음을 열지 못했습니다. " + e.message);
       }
     }
-    file.onchange = method.onchange = min.onchange = load;
+    get("contour").onchange = file.onchange = method.onchange = min.onchange = load;
     get("destination").onchange = get("language").onchange = get("words").oninput = get("amount").oninput = update;
     get("discard").onclick = () => dialog.close();
     apply.onclick = () => {
