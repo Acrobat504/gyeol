@@ -646,14 +646,10 @@ async function local(name, limit) {
   return b;
 }
 var parse = (b) => JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(b));
-async function unlock(value, pin) {
+import { save, recall, available } from "./device.js?v=0.4.7";
+async function unwrap(value, pin, box) {
   if (typeof value !== "string" || enc.encode(value).length < 10 || enc.encode(value).length > 128)
     throw Error();
-  const rawBox = await local("site-access.json", 1024);
-  if (hex(await subtle.digest("SHA-256", rawBox)) !== "c47eb9c1b323c3ee251fc068b2936e42fb9043e830ef3e79f025bc916b338aa5")
-    throw Error();
-  const box = parse(rawBox);
-  if (box.v !== 3 || box.manifest !== pin) throw Error();
   const password = enc.encode(value);
   let material, wrap;
   try {
@@ -682,7 +678,19 @@ async function unlock(value, pin) {
     wrap,
     bytes(box.ct, 48)
   );
-  const secret = new Uint8Array(data);
+  return new Uint8Array(data);
+}
+async function unlock(value, pin, pass, remember = false) {
+  const rawBox = await local("site-access.json", 1024);
+  if (hex(await subtle.digest("SHA-256", rawBox)) !== "c47eb9c1b323c3ee251fc068b2936e42fb9043e830ef3e79f025bc916b338aa5")
+    throw Error();
+  const box = parse(rawBox);
+  if (box.v !== 3 || box.manifest !== pin) throw Error();
+  const version = [box.v, pin, hex(await subtle.digest("SHA-256",rawBox))].join("/");
+  const auto = value === null;
+  const secret = auto ? await recall(pass,version) : await unwrap(value,pin,box);
+  if (!secret) return null;
+
   try {
     const raw = await local("voice/voice.json", 131072).catch(() => {
       throw Error("VOICE_NETWORK");
@@ -705,7 +713,9 @@ async function unlock(value, pin) {
     const aes = await subtle.importKey("raw", secret, "AES-GCM", false, [
       "decrypt"
     ]);
-    return { meta, aes };
+    if (!pass || Date.now()<pass.at || Date.now()>=pass.until || (auto && !available(pass))) throw Error();
+    const saved = auto || (remember && await save(pass,version,secret).catch(()=>false));
+    return { handle:{ meta, aes }, saved };
   } finally {
     secret.fill(0);
   }

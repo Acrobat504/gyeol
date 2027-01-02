@@ -273,3 +273,14 @@
     padding: 22px 18px;
   }
 }
+
+.sheet .remember {display:flex;align-items:center;gap:9px;cursor:pointer;margin-top:14px}
+.sheet .remember input {width:16px;height:16px;margin:0;padding:0;accent-color:#99c1f8}
+.sheet .remember-help {font-size:13px;line-height:1.55;color:#b4c4db;margin:6px 0 16px}
+#forget-device {margin-left:auto;white-space:nowrap;padding:2px 8px;color:#c4dbf6;border:0;border-radius:0;background:transparent;font-size:12px;cursor:pointer}
+#forget-device:hover {background:#344152}
+#forget-device:disabled {opacity:.55;cursor:default}
+#forget-device + #signout {margin-left:0}
+#forget-device:focus-visible {outline:2px solid #a6c7ff}
+@media(max-width:1340px){#foot #access-status{display:none}}
+@media(max-height:740px){#gate .sheet{padding:16px 26px}#gate .sheet .meter{margin:12px 0}#gate .sheet p{margin:6px 0 10px}}

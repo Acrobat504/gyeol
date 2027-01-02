@@ -2,7 +2,7 @@
 <meta name="description" content="가사와 음표를 넣으면 노래와 랩을 불러 주는 편집기"><meta name="robots" content="noindex"><meta name="viewport" content="width=1100">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="small.png"><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#222327">
-<link rel="stylesheet" href="style.css?v=0.4.6"><link rel="stylesheet" href="web.css?v=0.4.6"><link rel="stylesheet" href="lab.css?v=0.4.6"><link rel="stylesheet" href="access.css"></head><body>
+<link rel="stylesheet" href="style.css?v=0.4.7"><link rel="stylesheet" href="web.css?v=0.4.7"><link rel="stylesheet" href="lab.css?v=0.4.7"><link rel="stylesheet" href="access.css?v=0.4.7"></head><body>
 <nav id="menus" role="menubar" aria-label="메뉴"></nav>
 <header id="bar"></header>
 <section id="arr"><div id="heads"></div><canvas id="map"></canvas></section><div class="split" id="sp1"></div>
@@ -18,6 +18,8 @@
     <div class="meter"></div>
     <div class="step" id="step">02 / 02　음원 잠금 해제</div>
     <h1 id="welcome"></h1>
+    <p id="checking" role="status" hidden>이 기기의 로그인 기억을 확인하고 있습니다…</p>
+    <div id="manual" hidden>
     <p>
       운영자가 공유한 사이트 전용 비밀번호를 입력하세요. Google 계정 비밀번호는
       입력하지 마세요.
@@ -31,19 +33,22 @@
       autocomplete="off"
       autocapitalize="none"
     />
+    <label class="remember"><input type="checkbox" id="remember" />이 기기에서 로그인 기억</label>
+    <p class="remember-help">다음부터 같은 Google 계정으로 로그인하면 바로 열립니다. 공용 PC에서는 체크를 해제하세요.</p>
     <button id="enter" class="primary">작업실 열기</button>
     <p role="status" class="msg" id="feedback">
       2분 안에 입력하세요. 새로고침하면 다시 로그인해야 합니다.
     </p>
+    </div>
     <footer>
       <button class="link" id="back">로그아웃</button>　<button
         class="link"
         id="erase"
       >
-        방문 기록 삭제 후 로그아웃
+        기억 해제 후 로그아웃
       </button>
     </footer>
   </section>
 </div>
-<script type="module" src="studio.js?v=0.4.6"></script>
+<script type="module" src="studio.js?v=0.4.7"></script>
 </body></html>
