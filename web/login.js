@@ -1440,7 +1440,7 @@ var random = () => Array.from(
 var recordName = "goacaloid.visits.v1";
 var transit = "goacaloid.enter.v1";
 var origin = location.origin;
-var permitted = window.top === window && isSecureContext && origin === config.origin && /^\/gyeol\/(?:index\.html)?$/.test(location.pathname);
+var permitted = window.top === window && isSecureContext && origin === config.origin && /^\/(?:gyeol|GOALOID)\/(?:index\.html)?$/.test(location.pathname);
 var jsonKeys = new URL("https://www.googleapis.com/oauth2/v3/certs");
 var keyset = createRemoteJWKSet(jsonKeys, { timeoutDuration: 8e3 });
 async function visit(sub) {

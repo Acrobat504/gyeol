@@ -12,7 +12,7 @@ const valid = () =>
   self === top &&
   location.origin === config.origin &&
   config.clientId &&
-  location.pathname === "/gyeol/studio.html" &&
+  ["/gyeol/studio.html", "/GOALOID/studio.html"].includes(location.pathname) &&
   Array.isArray(ticket) &&
   Number.isSafeInteger(ticket[0]) &&
   Date.now() >= ticket[0] &&
@@ -74,13 +74,13 @@ if (!valid()) {
     }
     ticket = null;
     try {
-      const { start } = await import("./native.js?v=0.4.5");
+      const { start } = await import("./native.js?v=0.4.6");
       start(handle);
       handle = null;
-      for (const src of ["app.js", "lab.js"])
+      for (const src of ["kanji.js", "app.js", "lab.js"])
         await new Promise((ok, no) => {
           const script = document.createElement("script");
-          script.src = src + "?v=0.4.5";
+          script.src = src + "?v=0.4.6";
           script.onload = ok;
           script.onerror = no;
           document.body.append(script);

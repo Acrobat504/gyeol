@@ -724,3 +724,14 @@ input[type="range"]::-webkit-slider-thumb {
 #go-reading button span:first-child{font-size:17px;color:#fff;font-family:"Yu Gothic UI","Meiryo",sans-serif}
 #go-reading button span:last-child{font-family:Consolas,monospace;color:#9edbcf;font-size:12px}
 #foot #alias-panel{white-space:nowrap;min-width:fit-content}
+#pronounce{margin:9px 0 11px;padding:10px;border:1px solid #414c54;background:#171b20;line-height:1.5;font-size:12px;color:#d5dce1}
+#pronounce strong{color:#b5e3d9;font-size:12px;letter-spacing:.4px}
+#pronounce #model-now{font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere;color:#fbfcff;margin:3px 0 6px;user-select:text}
+#pronounce label{display:block;margin:7px 0 4px;font-size:12px}
+#pronounce input{box-sizing:border-box!important;display:block;width:100%!important;min-height:28px;margin:3px 0;color:white;background:#111419;text-align:left;padding:4px 6px;font-size:13px}
+#pronounce p{font-size:12px;color:#d5dce1;margin:4px 0 8px;overflow-wrap:anywhere}
+#pronounce #phone-message{color:#ffb4ae}#pronounce #phone-message:empty{display:none}
+#pronounce #phone-controls,#pronounce #kana-choices{display:flex;gap:4px;flex-wrap:wrap}
+#pronounce button{background:#2b343d;color:#f0f4fa;padding:4px 7px;font-size:12px;cursor:pointer;border-radius:0;line-height:1.5}
+#pronounce button:hover,#pronounce button:focus-visible{background:#385451}#pronounce #phone-apply{background:#a6e3d5;color:#11181d}
+#pronounce summary{margin-top:8px;cursor:pointer;color:#abc9ce}#pronounce button:disabled{opacity:.45;cursor:default}
