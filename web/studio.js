@@ -35,13 +35,13 @@ async function openEditor(result) {
   const greeting=result.saved?"이 기기에서 기억 중":remember.checked?"저장 불가 · 이번 탭만 사용":"이번 탭만 사용";
   drop();
   try {
-    const {start}=await import("./native.js?v=0.5.0");
+    const {start}=await import("./native.js?v=0.5.1");
     start(result.handle);
     result.handle=null;
     for (const name of ["kanji.js","tone.js","effects.js","app.js","lab.js"])
       await new Promise((ok,no)=>{
         const script=document.createElement("script");
-        script.src=name+"?v=0.5.0";
+        script.src=name+"?v=0.5.1";
         script.onload=ok;
         script.onerror=no;
         document.body.append(script);
@@ -57,7 +57,9 @@ async function openEditor(result) {
     forget.onclick=erase;
     el("foot").append(status,forget,out);
     window.GOAFX.install(window.__gyeol);
-    try { (await import("./harmony.js?v=0.5.0")).install(window.__gyeol); }
+    try { (await import("./speech.js?v=0.5.1")).install(window.__gyeol); }
+    catch { status.textContent="말하기 기능 로드 실패 · 새로고침해 주세요."; }
+    try { (await import("./harmony.js?v=0.5.1")).install(window.__gyeol); }
     catch { status.textContent="화음 기능 로드 실패 · 새로고침해 주세요."; }
   } catch { exit("error"); }
 }

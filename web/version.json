@@ -1,16 +1,16 @@
 {
-  "version": "0.5.0",
-  "notes": "믹서 FX · 보컬과 반주 트랙별 효과, 순서와 효과량 편집, 재생 및 WAV 잔향 처리",
+  "version": "0.5.1",
+  "notes": "GOAROSA 말하기 실험 · 짧은 문장, 속도와 억양, 듣기와 WAV 저장",
   "files": {
     "analysis-worker.js": "9841be5be6ed869305ce318424ed164e4672934370391355717d3cb5cf433b66",
-    "app.js": "2739b466411a941ef6cddd4b2011c386438e1704dcfefbced6610b5a043760d4",
+    "app.js": "6f5b95122e9e7d6f86d7d7e08e1d06ab8817be7b0bd18dc32533ebb395d75dbf",
     "app.webmanifest": "15e383d92e496399472883b90a0db5ebb5e51afd210ae8eed2675ecaa1a135b6",
     "font.woff2": "9599f12fd42fc0bce1cd50b47a0c022e108d7aa64dd0d1bb0ed44f3282d900b4",
     "icon.png": "64fcc5742d4bd916824fd9aa138ca9a78e4c153fe5e3f7d25ad61dcc709e7172",
-    "./": "9d100cb02fcae39bdd30d19180de46744d9a2e87d106884e4cf5cd6377d8f243",
+    "./": "be80a5bce30c9871f2e9aa012a83cf4ae60e4c5a09a55bd44c14d6708d97b44c",
     "lab.css": "7d322d14181b58573f72b3e73ca606a7553d97b3f99f07c87cafa41a2bacdfe1",
     "lab.js": "f12893c519fa2b5c82487b012a6f79c702fe0e51b2e9299f414b28ffb1a10c23",
-    "native.js": "fc831191ec486c3acbee92c3cd0be6e224960255a20fae312b708f60dde1f4cc",
+    "native.js": "be5877dce8eb95b37de831939d273c5cb9686c5f2097c8ed61d311775f3bd8e8",
     "small.png": "f98afd2244bc8193dc9a0c6538c2d142dd6054e4311fa4c3770b0dee06df1dd9",
     "style.css": "cf0f5df6b9c305d88bbca97448b27e88db94c72e71bb733c3caa800341eefcf8",
     "sw.js": "6e636b454b8ba8e2e379307548eaaa1643987a67882e71aa9daf5b47488ba5b7",
@@ -19,8 +19,8 @@
     "wordmark.svg": "c92ce05006fc69319ec51652341329a0b7992211a6e86108153d0558ea7c2f18",
     "worker.js": "7c70a72ec6a712a191970ec166a782358292f86ed6c8cd4c16dee1d37d7bca7f",
     "login.js": "8732f6b042be8642e9661e4f0210b413b1aee78d09dab96a0d35a09c885944b7",
-    "studio.html": "0ee02f9391e128ac94721fd68382d0ae0b18a56cc305ae4b97732dcb2b93d089",
-    "studio.js": "0d64429b12043a877be5f1b0a56c1ec50c933a3a6add0674ea3c773fb904557a",
+    "studio.html": "3bba0958db0f214eff8ba0614bdcd7090f9b48ef5e1f145c801c05503a96643a",
+    "studio.js": "7ea503bc2c58db60770db354ebc2b7a1505f2f1ca720e92debe14310db49e265",
     "unlock.js": "bfcbe3b01aa3e8778b14f8f331404f938f73fc4931adf0edc17b3a5ab1c9225b",
     "privacy.html": "824965a9d224e0f97a30764f0d27c2409c04cdd72d94ce60f24a56c89d4e461c",
     "settings.js": "5cd6cc221faa05e34e0ed0f3c3a408b2d9491ba032628740fd4647050a92885f",
@@ -36,6 +36,8 @@
     "effects.js": "a2feefdd3d90fed1b409fa5dc119b39b1b2f79376b7ba458d6bd5506adcb3d84",
     "effects.css": "9fe948c6e27ffc944ced0e606b8975b20922c6e0958316af8dd6b02d2aa41789",
     "tone.js": "aa37599817cb711499248ef4263028ff0291caa380301cd11818540f2c310ab9",
-    "TONE-LICENSE.txt": "8935872fcd5c69337e630bd9c392f3ead4a2690da6af746ea92a42c99a085af4"
+    "TONE-LICENSE.txt": "8935872fcd5c69337e630bd9c392f3ead4a2690da6af746ea92a42c99a085af4",
+    "speech.js": "c51a69e9390eead0c297d82e621e8b03d412871a5fe0b0b4613f17c07d2edcdd",
+    "speech.css": "4a29a9767d5c8fc1a8ab9e5e122e46aa071adfd5dd9a9f3ccab9453d093af596"
   }
 }
