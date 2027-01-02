@@ -74,13 +74,13 @@ if (!valid()) {
     }
     ticket = null;
     try {
-      const { start } = await import("./native.js");
+      const { start } = await import("./native.js?v=0.4.5");
       start(handle);
       handle = null;
       for (const src of ["app.js", "lab.js"])
         await new Promise((ok, no) => {
           const script = document.createElement("script");
-          script.src = src;
+          script.src = src + "?v=0.4.5";
           script.onload = ok;
           script.onerror = no;
           document.body.append(script);

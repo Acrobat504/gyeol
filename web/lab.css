@@ -702,3 +702,25 @@ input[type="range"]::-webkit-slider-thumb {
     grid-template-rows: minmax(0, 1fr) 34px 4px var(--lane, var(--curves));
   }
 }
+
+#foot #alias-panel{flex:none;display:inline-flex;align-items:center;min-height:18px;margin:0 8px;padding:1px 9px;border-left:1px solid #5c616d;font-size:12px;color:#d9f0ef;cursor:pointer}#foot #alias-panel.needs-review{color:#ffb4ae}
+#alias-reader{box-sizing:border-box;width:min(670px,92vw);max-height:82vh;background:#191d23;border:1px solid #535e6b;color:#e8eaed;padding:20px;font:14px/1.5 "Malgun Gothic",sans-serif;border-radius:0}
+#alias-reader::backdrop{background:#090c11aa}
+#alias-reader header,#alias-reader footer{display:flex;align-items:center;gap:10px;background:none}#alias-reader header{justify-content:space-between;font-size:18px}
+#alias-reader section{max-height:50vh;overflow:auto;margin:16px 0}
+#alias-reader label{display:grid;grid-template-columns:132px minmax(100px,1fr) 160px;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #343c46;overflow-wrap:anywhere}
+#alias-reader input,#alias-reader button{font:inherit;border:1px solid #545f6b;border-radius:0;color:#f1f5f9;padding:6px 10px;background:#101419}
+#alias-reader button{background:#2a3139;cursor:pointer}#alias-reader button:disabled{opacity:.5;cursor:default}
+#alias-reader button.apply{margin-left:auto;background:#a6e3d5;color:#101922}
+#alias-reader small{display:block;color:#b2bbc8;font-size:12px}
+#alias-reader p{color:#c3cbd5}#alias-reader :focus-visible{outline:2px solid #98d7cd}
+
+#go-reading[hidden]{display:none!important}
+#go-reading{position:fixed;display:block;z-index:10000;width:332px;max-width:calc(100vw - 18px);max-height:min(312px,55vh);overflow:auto;padding:4px;background:#151a20;border:1px solid #5a6877;box-shadow:0 7px 18px #0009;color:#e6edf1;font:13px/1.45 "Malgun Gothic",sans-serif}
+#go-reading .kana-help{padding:7px 8px;color:#c0cbd8;font-size:12px;border-bottom:1px solid #36414d}
+#go-reading button[role=option]{width:100%;border:0;border-radius:0;display:grid;grid-template-columns:minmax(65px,1.1fr) 1fr 1.25fr;align-items:center;gap:8px;padding:6px 9px;text-align:left;min-height:35px;color:#c8d4da;background:transparent;cursor:pointer;font-size:13px}
+#go-reading button[role=option]:hover,#go-reading button[aria-selected=true]{background:#304144;color:white;box-shadow:inset 3px 0 #9ee4d2}
+#go-reading span{white-space:normal;overflow-wrap:anywhere}
+#go-reading button span:first-child{font-size:17px;color:#fff;font-family:"Yu Gothic UI","Meiryo",sans-serif}
+#go-reading button span:last-child{font-family:Consolas,monospace;color:#9edbcf;font-size:12px}
+#foot #alias-panel{white-space:nowrap;min-width:fit-content}
